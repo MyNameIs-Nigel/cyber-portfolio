@@ -50,7 +50,7 @@ export function Terminal({ title, rows, columnHeaders, mobileHiddenColumns, inpu
                 const isLast = j === row.columns.length - 1;
                 const isProcess = j === 1;
                 const isStatus = j === 2;
-                const textClass = isProcess ? "text-fg" : isLast ? "text-muted" : "text-secondary";
+                const textClass = isProcess ? "text-accent-1" : isLast ? "text-muted" : "text-secondary";
                 const hiddenClass = mobileHiddenColumns?.includes(j) ? "max-sm:hidden" : "";
                 return (
                   <span key={j} className={`${textClass} ${hiddenClass}`.trim()}>
@@ -72,7 +72,7 @@ export function Terminal({ title, rows, columnHeaders, mobileHiddenColumns, inpu
           <div className="mt-5 flex flex-wrap items-baseline gap-2">
             <span className="text-accent-1">{input.prompt}</span>
             <span className="text-fg">{input.command}</span>
-            <span className="inline-block h-4 w-2 translate-y-0.5 bg-fg/60" aria-hidden />
+            <span className="terminal-cursor inline-block h-4 w-2 translate-y-0.5 bg-accent-1" aria-hidden />
           </div>
         ) : null}
       </div>

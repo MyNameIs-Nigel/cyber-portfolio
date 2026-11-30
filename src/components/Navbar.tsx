@@ -34,7 +34,7 @@ export function Navbar() {
       <header className="sticky top-0 z-50 border-b border-border bg-bg/80 backdrop-blur-md">
         <Container className="flex h-14 items-center justify-between">
           <Link href="/" className="text-base font-medium text-fg">
-            .nigelsmith
+            <span className="text-accent-1">.</span>nigelsmith
           </Link>
 
           <nav className="hidden items-center gap-6 sm:flex" aria-label="Main">
@@ -45,7 +45,7 @@ export function Navbar() {
                   key={href}
                   href={href}
                   aria-current={active ? "page" : undefined}
-                  className={`text-sm transition-colors ${active ? "text-fg" : "text-muted hover:text-fg"}`}
+                  className={`text-sm transition-colors ${active ? "text-accent-1" : "text-muted hover:text-fg"}`}
                 >
                   {label}
                 </Link>
@@ -54,7 +54,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setContactOpen(true)}
-              className="h-8 rounded-lg border border-border bg-surface px-3 text-sm text-fg transition-colors hover:bg-raised"
+              className="h-8 rounded-lg border border-accent-1/40 px-3 text-sm text-accent-1 transition-colors hover:border-accent-1 hover:bg-accent-1/10"
             >
               Contact
             </button>
@@ -99,7 +99,7 @@ export function Navbar() {
                 key={href}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`text-2xl font-medium transition-colors ${active ? "text-fg" : "text-secondary hover:text-fg"}`}
+                className={`text-2xl font-medium transition-colors ${active ? "text-accent-1" : "text-secondary hover:text-fg"}`}
                 onClick={closeMenu}
               >
                 {label}
@@ -108,7 +108,7 @@ export function Navbar() {
           })}
           <button
             type="button"
-            className="text-2xl font-medium text-secondary transition-colors hover:text-fg"
+            className="text-2xl font-medium text-accent-1 transition-colors hover:text-fg"
             onClick={() => {
               closeMenu();
               setContactOpen(true);

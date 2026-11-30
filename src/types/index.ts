@@ -199,6 +199,8 @@ export interface SkillCategory {
   title: string;
   /** Shown as `~/<path>` beside the title. */
   path: string;
+  /** Colours the path and the item bullets. */
+  accent: Accent;
   items: string[];
 }
 

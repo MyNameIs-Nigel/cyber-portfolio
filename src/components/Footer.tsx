@@ -32,7 +32,7 @@ export function Footer() {
           </p>
           <Link
             href="mailto:nigel.nds.smith@gmail.com"
-            className="mt-4 inline-block font-mono text-sm text-fg transition-colors hover:text-accent-1"
+            className="mt-4 inline-block font-mono text-sm text-accent-1 transition-colors hover:text-fg"
           >
             nigel.nds.smith@gmail.com
           </Link>

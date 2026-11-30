@@ -8,8 +8,12 @@
 }
 
 /* An ink ramp, tinted toward the night sky the ambient backdrop paints in the
-   gutters. Surfaces stay neutral enough that the sky and the content carry the
-   colour; phosphor green is the one accent in the chrome. */
+   gutters. Surfaces stay neutral; colour lives in what they hold, and each
+   accent keeps one meaning across the site:
+     accent-1 green   live, current, earned, running; shell prompts; the primary action
+     accent-2 orange  in progress: studying, sleeping, not finished yet
+     accent-3 violet  category colour (skills, stats)
+     accent-4 blue    category colour, paths (~) and outbound verification links */
 :root {
   --color-bg: #0b0d14;
   --color-fg: #eef0f5;
@@ -190,6 +194,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .terminal-cursor,
   .sky-grain,
   .eq-bar,
   .dial-nudge,

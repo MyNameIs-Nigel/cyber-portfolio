@@ -1,13 +1,24 @@
+import type { Accent } from "@/types";
+
 export interface Stat {
   value: number;
   prefix?: string;
   suffix?: string;
   label: string;
+  /** Colours the figure. Without one it uses the primary text colour. */
+  accent?: Accent;
 }
 
+const valueColor: Record<Accent, string> = {
+  1: "text-accent-1",
+  2: "text-accent-2",
+  3: "text-accent-3",
+  4: "text-accent-4",
+};
+
 /**
- * A ruled row of figures: one panel, hairlines between cells, every number in
- * the primary text colour. Two columns on phones, four from `sm` up.
+ * A ruled row of figures: one panel, hairlines between cells. The figures carry
+ * the colour; the panel stays quiet. Two columns on phones, four from `sm` up.
  */
 export function Stats({ items }: { items: Stat[] }) {
   return (
@@ -15,7 +26,11 @@ export function Stats({ items }: { items: Stat[] }) {
       {items.map((stat) => (
         <div key={stat.label} className="flex flex-col-reverse justify-end gap-2 bg-bg p-5">
           <dt className="text-sm leading-5 text-secondary">{stat.label}</dt>
-          <dd className="font-mono text-3xl font-medium leading-none tabular-nums text-fg">
+          <dd
+            className={`font-mono text-3xl font-medium leading-none tabular-nums ${
+              stat.accent ? valueColor[stat.accent] : "text-fg"
+            }`}
+          >
             {stat.prefix}
             {stat.value}
             {stat.suffix}

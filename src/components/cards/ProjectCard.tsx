@@ -15,7 +15,7 @@ export function ProjectCard({ title, description, tags, link, image, slug, previ
     ) : null;
 
   // An internal page gets a forward arrow; an external site gets the out-of-site arrow.
-  const arrowClass = "mt-1 size-4 shrink-0 text-muted transition-[color,transform] group-hover:translate-x-0.5 group-hover:text-fg";
+  const arrowClass = "mt-1 size-4 shrink-0 text-muted transition-[color,transform] group-hover:translate-x-0.5 group-hover:text-accent-1";
   const arrow = slug ? (
     <IconArrowRight className={arrowClass} />
   ) : link ? (
@@ -31,9 +31,11 @@ export function ProjectCard({ title, description, tags, link, image, slug, previ
           {arrow}
         </div>
         <p className="mt-1 text-sm leading-relaxed text-secondary">{description}</p>
-        <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-muted" aria-label="Built with">
+        <ul className="mt-4 flex flex-wrap gap-2 font-mono text-xs" aria-label="Built with">
           {tags.map((tag) => (
-            <li key={tag}>{tag}</li>
+            <li key={tag} className="rounded-md bg-accent-1/10 px-2 py-1 text-accent-1">
+              {tag}
+            </li>
           ))}
         </ul>
       </div>
@@ -41,7 +43,7 @@ export function ProjectCard({ title, description, tags, link, image, slug, previ
   );
 
   const className =
-    "group block overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:bg-raised";
+    "group block overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-accent-1/40 hover:bg-raised";
 
   if (slug) {
     return (
