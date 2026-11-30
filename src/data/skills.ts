@@ -1,10 +1,10 @@
 import type { SkillCategory } from "@/types";
 
-/** Shown as cards on the home page, two to a row, in this order. */
+/** Shown as a ruled list on the home page, in this order. `path` is the shell path beside each title. */
 export const skillCategories: SkillCategory[] = [
   {
     title: "Cloud & DevOps",
-    accent: 1,
+    path: "cloud",
     items: [
       "AWS (EC2, S3, RDS, IAM, VPC, Lambda, SSM)",
       "GitHub Actions with OIDC deploys to AWS",
@@ -16,7 +16,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: "AI & Automation",
-    accent: 2,
+    path: "automation",
     items: [
       "n8n workflows, self-hosted",
       "LLM APIs through OpenRouter",
@@ -27,7 +27,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: "Infrastructure & Systems",
-    accent: 3,
+    path: "infra",
     items: [
       "Proxmox VE (VMs & LXC containers)",
       "Linux (Debian/Ubuntu)",
@@ -39,7 +39,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: "Security",
-    accent: 4,
+    path: "security",
     items: [
       "Pull request security review",
       "CVE monitoring & patching",
@@ -50,7 +50,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: "Networking",
-    accent: 1,
+    path: "network",
     items: [
       "VLAN design & segmentation",
       "Cisco IOS",
@@ -60,7 +60,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: "Languages & Scripting",
-    accent: 2,
+    path: "scripting",
     items: [
       "Go",
       "Python",

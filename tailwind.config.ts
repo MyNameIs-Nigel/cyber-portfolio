@@ -7,7 +7,9 @@ const config = {
       colors: {
         bg: "var(--color-bg)",
         fg: "var(--color-fg)",
+        secondary: "var(--color-secondary)",
         muted: "var(--color-muted)",
+        raised: "var(--color-raised)",
         "accent-1": "var(--color-accent-1)",
         "accent-2": "var(--color-accent-2)",
         "accent-3": "var(--color-accent-3)",

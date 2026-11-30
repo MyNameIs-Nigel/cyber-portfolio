@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { Container } from "@/components/Container";
 import { ContactModal } from "@/components/ContactModal";
+import { IconClose, IconMenu } from "@/components/icons";
 
 const links = [
   { href: "/", label: "Home" },
@@ -30,9 +31,9 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-border/50 bg-bg/60 backdrop-blur-xl transition-colors duration-200">
-        <Container className="flex items-center justify-between py-3">
-          <Link href="/" className="text-fg font-semibold tracking-tight transition-colors duration-200 hover:text-accent-1">
+      <header className="sticky top-0 z-50 border-b border-border bg-bg/80 backdrop-blur-md">
+        <Container className="flex h-14 items-center justify-between">
+          <Link href="/" className="text-base font-medium text-fg">
             .nigelsmith
           </Link>
 
@@ -43,9 +44,8 @@ export function Navbar() {
                 <Link
                   key={href}
                   href={href}
-                  className={`text-sm transition-colors duration-200 ${
-                    active ? "text-accent-1" : "text-muted hover:text-fg"
-                  }`}
+                  aria-current={active ? "page" : undefined}
+                  className={`text-sm transition-colors ${active ? "text-fg" : "text-muted hover:text-fg"}`}
                 >
                   {label}
                 </Link>
@@ -54,7 +54,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setContactOpen(true)}
-              className="rounded-full border border-accent-1/40 px-3 py-1 text-sm text-accent-1 transition-colors duration-200 hover:border-accent-1 hover:bg-accent-1/10"
+              className="h-8 rounded-lg border border-border bg-surface px-3 text-sm text-fg transition-colors hover:bg-raised"
             >
               Contact
             </button>
@@ -62,36 +62,32 @@ export function Navbar() {
 
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-fg transition-colors duration-200 hover:border-accent-1/50 sm:hidden"
+            className="flex size-10 items-center justify-center rounded-lg border border-border text-fg transition-colors hover:bg-raised sm:hidden"
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             onClick={() => setMenuOpen((v) => !v)}
           >
-            <span className="sr-only">Menu</span>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-              {menuOpen ? (
-                <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
-              ) : (
-                <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
-              )}
-            </svg>
+            {menuOpen ? <IconClose className="size-5" /> : <IconMenu className="size-5" />}
           </button>
         </Container>
-
       </header>
 
       <div
         id="mobile-nav"
-        className={`fixed inset-0 z-[60] bg-bg/95 backdrop-blur-xl transition-all duration-200 sm:hidden ${
+        className={`fixed inset-0 z-[60] bg-bg/95 backdrop-blur-md transition-opacity duration-200 sm:hidden ${
           menuOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         }`}
         aria-hidden={!menuOpen}
       >
-        <div className={`flex min-h-full flex-col items-center justify-center gap-8 px-6 transition-transform duration-200 ${menuOpen ? "translate-y-0" : "-translate-y-2"}`}>
+        <div
+          className={`flex min-h-full flex-col items-center justify-center gap-8 px-6 transition-transform duration-200 ${
+            menuOpen ? "translate-y-0" : "-translate-y-2"
+          }`}
+        >
           <button
             type="button"
-            className="absolute right-6 top-6 rounded-lg border border-border px-3 py-2 text-sm text-muted transition-colors duration-200 hover:text-fg"
+            className="absolute right-6 top-6 h-10 rounded-lg border border-border px-3 text-sm text-secondary transition-colors hover:text-fg"
             onClick={closeMenu}
           >
             Close
@@ -102,9 +98,8 @@ export function Navbar() {
               <Link
                 key={href}
                 href={href}
-                className={`text-2xl font-semibold tracking-tight transition-colors duration-200 ${
-                  active ? "text-accent-1" : "text-fg hover:text-accent-1"
-                }`}
+                aria-current={active ? "page" : undefined}
+                className={`text-2xl font-medium transition-colors ${active ? "text-fg" : "text-secondary hover:text-fg"}`}
                 onClick={closeMenu}
               >
                 {label}
@@ -113,7 +108,7 @@ export function Navbar() {
           })}
           <button
             type="button"
-            className="text-2xl font-semibold tracking-tight text-accent-1 transition-colors duration-200 hover:text-accent-2"
+            className="text-2xl font-medium text-secondary transition-colors hover:text-fg"
             onClick={() => {
               closeMenu();
               setContactOpen(true);

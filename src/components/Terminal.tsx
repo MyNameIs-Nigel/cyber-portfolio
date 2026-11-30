@@ -11,6 +11,8 @@ function statusDotClass(color?: TerminalRow["statusColor"]) {
       return "bg-accent-4";
     case "red":
       return "bg-red-500";
+    case "muted":
+      return "bg-muted";
     case "accent-1":
     default:
       return "bg-accent-1";
@@ -24,12 +26,12 @@ export function Terminal({ title, rows, columnHeaders, mobileHiddenColumns, inpu
   return (
     <div className="overflow-hidden rounded-xl border border-border bg-surface">
       {title ? (
-        <div className="border-b border-border py-3 text-center text-sm text-muted">{title}</div>
+        <div className="flex h-10 items-center justify-center border-b border-border bg-band font-mono text-xs text-muted">{title}</div>
       ) : null}
       <div className="p-5 font-mono text-sm">
         {columnHeaders?.length ? (
           <div
-            className="mb-3 grid gap-3 text-xs uppercase tracking-wider text-muted [grid-template-columns:repeat(var(--cols),minmax(0,1fr))] max-sm:[grid-template-columns:repeat(var(--mobile-cols),minmax(0,1fr))]"
+            className="mb-3 grid gap-3 text-xs uppercase text-muted [grid-template-columns:repeat(var(--cols),minmax(0,1fr))] max-sm:[grid-template-columns:repeat(var(--mobile-cols),minmax(0,1fr))]"
             style={{ "--cols": colCount, "--mobile-cols": mobileColCount } as CSSProperties}
           >
             {columnHeaders.map((h, j) => (
@@ -48,7 +50,7 @@ export function Terminal({ title, rows, columnHeaders, mobileHiddenColumns, inpu
                 const isLast = j === row.columns.length - 1;
                 const isProcess = j === 1;
                 const isStatus = j === 2;
-                const textClass = isProcess ? "font-medium text-accent-1" : isLast ? "text-muted" : "text-fg";
+                const textClass = isProcess ? "text-fg" : isLast ? "text-muted" : "text-secondary";
                 const hiddenClass = mobileHiddenColumns?.includes(j) ? "max-sm:hidden" : "";
                 return (
                   <span key={j} className={`${textClass} ${hiddenClass}`.trim()}>
@@ -67,10 +69,10 @@ export function Terminal({ title, rows, columnHeaders, mobileHiddenColumns, inpu
           ))}
         </div>
         {input ? (
-          <div className="mt-4 flex flex-wrap items-baseline">
+          <div className="mt-5 flex flex-wrap items-baseline gap-2">
             <span className="text-accent-1">{input.prompt}</span>
             <span className="text-fg">{input.command}</span>
-            <span className="terminal-cursor ml-0.5 inline-block h-[1em] w-[2px] bg-accent-1 align-[-0.15em]" aria-hidden />
+            <span className="inline-block h-4 w-2 translate-y-0.5 bg-fg/60" aria-hidden />
           </div>
         ) : null}
       </div>

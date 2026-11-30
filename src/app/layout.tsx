@@ -14,7 +14,7 @@ import { CREDLY_PROFILE_URL, earnedCertifications } from "@/data/certifications"
 import { profile } from "@/data/profile";
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#0b0d14",
 };
 
 export const metadata: Metadata = {

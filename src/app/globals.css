@@ -1,22 +1,37 @@
 @import "tailwindcss";
 @config "../../tailwind.config.ts";
 
+/* One easing curve and one default duration for every transition on the site. */
+@theme {
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 160ms;
+}
+
+/* An ink ramp, tinted toward the night sky the ambient backdrop paints in the
+   gutters. Surfaces stay neutral enough that the sky and the content carry the
+   colour; phosphor green is the one accent in the chrome. */
 :root {
-  --color-bg: #0a0a0a;
-  --color-fg: #e5e5e5;
-  --color-muted: #737373;
+  --color-bg: #0b0d14;
+  --color-fg: #eef0f5;
+  /* Three text roles: fg for headings and body, secondary for supporting copy,
+     muted for meta and captions only. */
+  --color-secondary: #a3a9b8;
+  --color-muted: #7a8296;
   --color-accent-1: #22c55e;
   --color-accent-2: #f97316;
   --color-accent-3: #8b5cf6;
   --color-accent-4: #38bdf8;
-  --color-surface: #141414;
-  --color-border: #262626;
+  --color-surface: #11141c;
+  /* One step up from surface: hover, active rows, secondary buttons. */
+  --color-raised: #1a1e28;
+  /* Hairline: primary text at roughly 8% over the surfaces. */
+  --color-border: #1f2330;
   /* Full-bleed band ground: one step off --color-bg so a section that breaks the
      768px column reads as a different surface without needing a hard edge. */
-  --color-band: #0d0d0d;
+  --color-band: #0e1018;
   /* Pipeline track. Sits between --color-surface and --color-border so the rail
      reads as material the stages are mounted on, not as another divider. */
-  --color-rail: #1f1f1f;
+  --color-rail: #181b24;
 }
 
 html {
@@ -25,6 +40,13 @@ html {
 
 body {
   @apply bg-bg text-fg font-sans antialiased;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent-1);
+    outline-offset: 2px;
+  }
 }
 
 ::selection {

@@ -60,7 +60,7 @@ export function LivePreview({ url, previewWidth = 1024, fallbackImage }: Props) 
   return (
     <div
       ref={containerRef}
-      className="relative mb-4 aspect-video w-full overflow-hidden rounded-lg"
+      className="relative aspect-video w-full overflow-hidden"
     >
       {/* Static screenshot — always present as the base layer / fallback */}
       {fallbackImage && (

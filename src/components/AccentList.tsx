@@ -7,13 +7,14 @@ const accentBullet: Record<Accent, string> = {
   4: "bg-accent-4",
 };
 
-export function AccentList({ accent, items }: { accent: Accent; items: string[] }) {
-  const bullet = accentBullet[accent];
+/** Bullets sit on the text's left edge and centre on the first line. Neutral unless an accent is asked for. */
+export function AccentList({ accent, items }: { accent?: Accent; items: string[] }) {
+  const bullet = accent ? accentBullet[accent] : "bg-muted";
   return (
-    <ul className="ml-4 space-y-2">
+    <ul className="space-y-2">
       {items.map((item) => (
         <li key={item} className="flex items-start gap-3">
-          <span className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${bullet}`} aria-hidden />
+          <span className={`mt-2.5 size-1.5 shrink-0 rounded-full ${bullet}`} aria-hidden />
           <span className="leading-relaxed text-fg">{item}</span>
         </li>
       ))}
