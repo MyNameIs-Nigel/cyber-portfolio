@@ -50,7 +50,7 @@ export function Terminal({ title, rows, columnHeaders, mobileHiddenColumns, inpu
                 const isLast = j === row.columns.length - 1;
                 const isProcess = j === 1;
                 const isStatus = j === 2;
-                const textClass = isProcess ? "text-accent-1" : isLast ? "text-muted" : "text-secondary";
+                const textClass = isProcess ? "text-fg" : isLast ? "text-muted" : "text-secondary";
                 const hiddenClass = mobileHiddenColumns?.includes(j) ? "max-sm:hidden" : "";
                 return (
                   <span key={j} className={`${textClass} ${hiddenClass}`.trim()}>

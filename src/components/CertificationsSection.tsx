@@ -13,15 +13,9 @@ const statusLabel: Record<Status, string> = {
   "in-progress": "Studying",
 };
 
-/** Green for earned, orange for in progress: the same meaning the colours carry everywhere else. */
-const statusColor: Record<Status, { dot: string; label: string }> = {
-  earned: { dot: "bg-accent-1", label: "text-accent-1" },
-  "in-progress": { dot: "bg-accent-2", label: "text-accent-2" },
-};
-
 export function CertificationsSection() {
   return (
-    <section id="certifications">
+    <section id="certifications" className="scroll-mt-20">
       <H2>Certifications</H2>
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-[11rem_1fr] sm:gap-8">
@@ -46,7 +40,12 @@ export function CertificationsSection() {
             {certifications.map((cert) => (
               <li key={cert.name} className="flex items-start justify-between gap-4 px-4 py-3">
                 <span className="flex min-w-0 items-start gap-3">
-                  <span className={`mt-2 size-2 shrink-0 rounded-full ${statusColor[cert.status].dot}`} aria-hidden />
+                  <span
+                    className={`mt-2 size-2 shrink-0 rounded-full ${
+                      cert.status === "earned" ? "bg-accent-1" : "border border-muted"
+                    }`}
+                    aria-hidden
+                  />
                   <span className="min-w-0">
                     <span className="block text-sm font-medium leading-6 text-fg">{cert.name}</span>
                     <span className="block font-mono text-xs leading-5 text-muted">
@@ -55,9 +54,7 @@ export function CertificationsSection() {
                     </span>
                   </span>
                 </span>
-                <span className={`shrink-0 font-mono text-xs leading-6 ${statusColor[cert.status].label}`}>
-                  {statusLabel[cert.status]}
-                </span>
+                <span className="shrink-0 font-mono text-xs leading-6 text-muted">{statusLabel[cert.status]}</span>
               </li>
             ))}
           </ul>

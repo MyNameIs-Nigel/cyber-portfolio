@@ -5,7 +5,6 @@ export const skillCategories: SkillCategory[] = [
   {
     title: "Cloud & DevOps",
     path: "cloud",
-    accent: 1,
     items: [
       "AWS (EC2, S3, RDS, IAM, VPC, Lambda, SSM)",
       "GitHub Actions with OIDC deploys to AWS",
@@ -18,7 +17,6 @@ export const skillCategories: SkillCategory[] = [
   {
     title: "AI & Automation",
     path: "automation",
-    accent: 2,
     items: [
       "n8n workflows, self-hosted",
       "LLM APIs through OpenRouter",
@@ -30,7 +28,6 @@ export const skillCategories: SkillCategory[] = [
   {
     title: "Infrastructure & Systems",
     path: "infra",
-    accent: 3,
     items: [
       "Proxmox VE (VMs & LXC containers)",
       "Linux (Debian/Ubuntu)",
@@ -43,7 +40,6 @@ export const skillCategories: SkillCategory[] = [
   {
     title: "Security",
     path: "security",
-    accent: 4,
     items: [
       "Pull request security review",
       "CVE monitoring & patching",
@@ -55,7 +51,6 @@ export const skillCategories: SkillCategory[] = [
   {
     title: "Networking",
     path: "network",
-    accent: 1,
     items: [
       "VLAN design & segmentation",
       "Cisco IOS",
@@ -66,7 +61,6 @@ export const skillCategories: SkillCategory[] = [
   {
     title: "Languages & Scripting",
     path: "scripting",
-    accent: 2,
     items: [
       "Go",
       "Python",

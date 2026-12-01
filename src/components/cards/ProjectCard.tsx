@@ -15,7 +15,7 @@ export function ProjectCard({ title, description, tags, link, image, slug, previ
     ) : null;
 
   // An internal page gets a forward arrow; an external site gets the out-of-site arrow.
-  const arrowClass = "mt-1 size-4 shrink-0 text-muted transition-[color,transform] group-hover:translate-x-0.5 group-hover:text-accent-1";
+  const arrowClass = "mt-1 size-4 shrink-0 text-muted transition-[color,transform] group-hover:translate-x-0.5 group-hover:text-fg";
   const arrow = slug ? (
     <IconArrowRight className={arrowClass} />
   ) : link ? (
@@ -43,7 +43,7 @@ export function ProjectCard({ title, description, tags, link, image, slug, previ
   );
 
   const className =
-    "group block overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-accent-1/40 hover:bg-raised";
+    "group block overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:bg-raised";
 
   if (slug) {
     return (

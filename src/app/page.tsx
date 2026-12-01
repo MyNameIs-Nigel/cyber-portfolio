@@ -19,10 +19,10 @@ import { skillCategories } from "@/data/skills";
 import { terminalHeaders, terminalInput, terminalRows, terminalTitle } from "@/data/terminal";
 
 const heroStats: Stat[] = [
-  { value: FLEET_SERVICE_COUNT, label: "Go services shipped through CI/CD", accent: 1 },
-  { value: earnedCertifications.length, label: "Certifications earned", accent: 4 },
-  { value: 14, suffix: "%", label: "AWS spend cut at Roundsphere", accent: 3 },
-  { value: 3, suffix: "+", label: "Years in IT", accent: 2 },
+  { value: FLEET_SERVICE_COUNT, label: "Go services shipped through CI/CD", accent: 1, href: "/projects" },
+  { value: earnedCertifications.length, label: "Certifications earned", accent: 4, href: "#certifications" },
+  { value: 14, suffix: "%", label: "AWS spend cut at Roundsphere", accent: 3, href: "#experience" },
+  { value: 3, suffix: "+", label: "Years in IT", accent: 2, href: "#experience" },
 ];
 
 /** Small bullets for résumé detail: a neutral dot centred on the first 24px line. */
@@ -44,14 +44,12 @@ const entryGrid = "grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-8";
 const entryDate = "flex items-center gap-3 self-start font-mono text-xs leading-6 tabular-nums";
 
 /**
- * A dated entry's marker, on the colours' usual meanings: green for what is
- * current, orange for what is still in progress, a hollow ring for what is done.
+ * A dated role's marker: green for the current role, a hollow ring for past ones.
  */
-type EntryState = "current" | "in-progress" | "past";
+type EntryState = "current" | "past";
 
 const entryMarker: Record<EntryState, { dot: string; date: string }> = {
   current: { dot: "bg-accent-1", date: "text-accent-1" },
-  "in-progress": { dot: "bg-accent-2", date: "text-accent-2" },
   past: { dot: "border border-muted bg-bg", date: "text-muted" },
 };
 
@@ -104,7 +102,7 @@ export default function HomePage() {
           <H2>Education</H2>
           <h3 className="text-base font-medium text-fg">{profile.education.school}</h3>
           <div className={`mt-3 ${entryGrid}`}>
-            <EntryDate dates={profile.education.graduation} state="in-progress" />
+            <p className="font-mono text-xs leading-6 tabular-nums text-muted">{profile.education.graduation}</p>
             <div>
               <p className="text-sm font-medium leading-6 text-fg">{profile.education.degree}</p>
               <p className="mt-1 text-sm leading-6 text-secondary">
@@ -114,7 +112,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="mt-12">
+        <section id="experience" className="mt-12 scroll-mt-20">
           <H2>Experience</H2>
           <div className="space-y-10">
             {profile.experience.map((job) => (
