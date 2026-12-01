@@ -1,6 +1,7 @@
 import type { AMBIENT_SCENES } from "./ambient.constants";
 
 export type AmbientSceneId = (typeof AMBIENT_SCENES)[number];
+export type AnimatedSceneId = Exclude<AmbientSceneId, "none">;
 
 /** A horizontal run of the viewport, in CSS pixels. */
 export interface Span {

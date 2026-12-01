@@ -3,9 +3,8 @@ import { AMBIENT_SCENES, DEFAULT_SCENE } from "./ambient.constants";
 import { isAmbientSceneId, resolveScene } from "./resolveScene";
 
 describe("resolveScene", () => {
-  it("shows the night sky by default", () => {
-    expect(DEFAULT_SCENE).toBe("night");
-    expect(resolveScene(null)).toBe("night");
+  it("disables the backdrop by default", () => {
+    expect(resolveScene(null)).toBe("none");
   });
 
   it.each(AMBIENT_SCENES)("lets ?ambient=%s pin that scene", (id) => {

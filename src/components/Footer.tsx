@@ -1,6 +1,7 @@
-import type { SVGProps } from "react";
+import { Suspense, type SVGProps } from "react";
 import Link from "next/link";
 import { Container } from "@/components/Container";
+import { AmbientSettings } from "@/features/ambient/AmbientSettings";
 
 function IconGitHub(props: SVGProps<SVGSVGElement>) {
   return (
@@ -45,7 +46,12 @@ export function Footer() {
             </Link>
           </div>
         </div>
-        <p className="mt-12 text-xs text-muted">© {year} Nigel Smith</p>
+        <div className="mt-12 flex min-h-8 flex-wrap items-center justify-between gap-3">
+          <p className="text-xs text-muted">© {year} Nigel Smith</p>
+          <Suspense>
+            <AmbientSettings />
+          </Suspense>
+        </div>
       </Container>
     </footer>
   );
