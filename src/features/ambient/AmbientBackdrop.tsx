@@ -1,19 +1,17 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { FRAME_INTERVAL_MS, SCENE_QUERY_PARAM } from "./ambient.constants";
-import type { Span, Stage } from "./ambient.types";
-import { resolveScene } from "./resolveScene";
+import { FRAME_INTERVAL_MS } from "./ambient.constants";
+import type { AnimatedSceneId, Span, Stage } from "./ambient.types";
 import { SCENE_FACTORIES } from "./scenes";
 import { backingScale, computeStage, GUTTER_MASKS } from "./stage";
 
 /**
- * Decorative scene in the side gutters, behind the page: the night sky unless
- * `?ambient=` asks for another. It is drawn onto two canvases, one per gutter,
+ * Decorative scene drawn onto two canvases, one per gutter,
  * so the content column costs nothing to redraw. Nothing runs on viewports too
  * narrow to have gutters, and with reduced motion it paints one still frame.
  */
-export function AmbientBackdrop() {
+export function AmbientBackdrop({ id }: { id: AnimatedSceneId }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const leftRef = useRef<HTMLCanvasElement>(null);
   const rightRef = useRef<HTMLCanvasElement>(null);
@@ -29,8 +27,6 @@ export function AmbientBackdrop() {
       view: { x0: 0, x1: 0 } as Span,
     }));
 
-    const id = resolveScene(new URLSearchParams(window.location.search).get(SCENE_QUERY_PARAM));
-    root.dataset.scene = id;
     const scene = SCENE_FACTORIES[id](Math.random);
     for (const { canvas } of layers) canvas.style.backgroundImage = scene.backdrop ?? "";
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -118,11 +114,12 @@ export function AmbientBackdrop() {
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerout", onPointerOut);
     };
-  }, []);
+  }, [id]);
 
   return (
     <div
       ref={rootRef}
+      data-scene={id}
       aria-hidden
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden opacity-0 transition-opacity duration-[2500ms] ease-out"
     >

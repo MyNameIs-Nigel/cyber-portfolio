@@ -52,7 +52,7 @@ export interface CardGridProps {
 
 export interface TerminalRow {
   columns: string[];
-  statusColor?: "accent-1" | "accent-2" | "accent-3" | "accent-4" | "red";
+  statusColor?: "accent-1" | "accent-2" | "accent-3" | "accent-4" | "red" | "muted";
 }
 
 export interface TerminalProps {
@@ -197,8 +197,9 @@ export interface Certification {
 
 export interface SkillCategory {
   title: string;
+  /** Shown as `~/<path>` beside the title. */
+  path: string;
   items: string[];
-  accent: Accent;
 }
 
 export interface ToolItem {

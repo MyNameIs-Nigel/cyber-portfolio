@@ -1,7 +1,7 @@
-/** Every backdrop; `?ambient=<id>` pins any of them. Order is only used for docs and tests. */
-export const AMBIENT_SCENES = ["storm", "night", "fireflies"] as const;
+/** Background options in selector order. `?ambient=<id>` selects one. */
+export const AMBIENT_SCENES = ["none", "storm", "night", "fireflies"] as const;
 /** What every visitor sees unless the URL asks for something else. */
-export const DEFAULT_SCENE = "night" satisfies (typeof AMBIENT_SCENES)[number];
+export const DEFAULT_SCENE = "none" satisfies (typeof AMBIENT_SCENES)[number];
 
 /** Width of the centered content column (see `Container`). */
 export const CONTENT_WIDTH = 768;
