@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { AccentList } from "@/components/AccentList";
 import { CertificationsSection } from "@/components/CertificationsSection";
@@ -17,6 +18,25 @@ import { profile, workHighlights } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { skillCategories } from "@/data/skills";
 import { terminalHeaders, terminalInput, terminalRows, terminalTitle } from "@/data/terminal";
+
+const HOME_TITLE = "Nigel Smith — Security & Infrastructure Engineer Portfolio";
+const HOME_DESCRIPTION =
+  "Security and infrastructure engineer Nigel Smith builds CI/CD pipelines, self-hosted infrastructure, and AI-assisted automation.";
+
+export const metadata: Metadata = {
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    siteName: "Nigel Smith's Portfolio",
+    locale: "en_US",
+    type: "website",
+    url: "https://nigel-smith.dev",
+  },
+  twitter: { card: "summary_large_image" },
+};
 
 const heroStats: Stat[] = [
   { value: FLEET_SERVICE_COUNT, label: "Go services shipped through CI/CD", accent: 1, href: "/projects" },
