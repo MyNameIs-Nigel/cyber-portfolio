@@ -15,7 +15,7 @@ const statusLabel: Record<Status, string> = {
 
 export function CertificationsSection() {
   return (
-    <section id="certifications">
+    <section id="certifications" className="scroll-mt-20">
       <H2>Certifications</H2>
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-[11rem_1fr] sm:gap-8">
@@ -63,14 +63,14 @@ export function CertificationsSection() {
             href={CREDLY_PROFILE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group mt-4 flex items-center gap-3 rounded-xl border border-border bg-surface px-4 py-3 transition-colors hover:bg-raised"
+            className="group mt-4 flex items-center gap-3 rounded-xl border border-border bg-surface px-4 py-3 transition-colors hover:border-accent-4/40 hover:bg-raised"
           >
-            <IconBadgeCheck className="size-4 shrink-0 text-secondary" />
+            <IconBadgeCheck className="size-4 shrink-0 text-accent-4" />
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-medium leading-6 text-fg">Verify my badges on Credly</span>
               <span className="block truncate font-mono text-xs leading-5 text-muted">credly.com/users/nigeld-smith</span>
             </span>
-            <IconArrowUpRight className="size-4 shrink-0 text-muted transition-colors group-hover:text-fg" />
+            <IconArrowUpRight className="size-4 shrink-0 text-muted transition-colors group-hover:text-accent-4" />
           </Link>
         </div>
       </div>

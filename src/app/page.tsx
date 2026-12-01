@@ -19,10 +19,10 @@ import { skillCategories } from "@/data/skills";
 import { terminalHeaders, terminalInput, terminalRows, terminalTitle } from "@/data/terminal";
 
 const heroStats: Stat[] = [
-  { value: FLEET_SERVICE_COUNT, label: "Go services shipped through CI/CD" },
-  { value: earnedCertifications.length, label: "Certifications earned" },
-  { value: 14, suffix: "%", label: "AWS spend cut at Roundsphere" },
-  { value: 3, suffix: "+", label: "Years in IT" },
+  { value: FLEET_SERVICE_COUNT, label: "Go services shipped through CI/CD", accent: 1, href: "/projects" },
+  { value: earnedCertifications.length, label: "Certifications earned", accent: 4, href: "#certifications" },
+  { value: 14, suffix: "%", label: "AWS spend cut at Roundsphere", accent: 3, href: "#experience" },
+  { value: 3, suffix: "+", label: "Years in IT", accent: 2, href: "#experience" },
 ];
 
 /** Small bullets for résumé detail: a neutral dot centred on the first 24px line. */
@@ -41,7 +41,27 @@ function DetailList({ items }: { items: string[] }) {
 
 /** Dates on the left in mono, the entry on the right, on the same 11rem grid as the skills list. */
 const entryGrid = "grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-8";
-const entryDate = "font-mono text-xs leading-6 tabular-nums text-muted";
+const entryDate = "flex items-center gap-3 self-start font-mono text-xs leading-6 tabular-nums";
+
+/**
+ * A dated role's marker: green for the current role, a hollow ring for past ones.
+ */
+type EntryState = "current" | "past";
+
+const entryMarker: Record<EntryState, { dot: string; date: string }> = {
+  current: { dot: "bg-accent-1", date: "text-accent-1" },
+  past: { dot: "border border-muted bg-bg", date: "text-muted" },
+};
+
+function EntryDate({ dates, state }: { dates: string; state: EntryState }) {
+  const marker = entryMarker[state];
+  return (
+    <p className={`${entryDate} ${marker.date}`}>
+      <span className={`relative size-2 shrink-0 rounded-full ${marker.dot}`} aria-hidden />
+      {dates}
+    </p>
+  );
+}
 
 export default function HomePage() {
   return (
@@ -82,7 +102,7 @@ export default function HomePage() {
           <H2>Education</H2>
           <h3 className="text-base font-medium text-fg">{profile.education.school}</h3>
           <div className={`mt-3 ${entryGrid}`}>
-            <p className={entryDate}>{profile.education.graduation}</p>
+            <p className="font-mono text-xs leading-6 tabular-nums text-muted">{profile.education.graduation}</p>
             <div>
               <p className="text-sm font-medium leading-6 text-fg">{profile.education.degree}</p>
               <p className="mt-1 text-sm leading-6 text-secondary">
@@ -92,7 +112,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="mt-12">
+        <section id="experience" className="mt-12 scroll-mt-20">
           <H2>Experience</H2>
           <div className="space-y-10">
             {profile.experience.map((job) => (
@@ -100,16 +120,26 @@ export default function HomePage() {
                 <h3 className="text-base font-medium text-fg">
                   {job.company} <span className="font-normal text-muted">· {job.location}</span>
                 </h3>
-                <ol className="mt-3 space-y-6">
-                  {job.roles.map((role) => (
-                    <li key={role.title} className={entryGrid}>
-                      <p className={entryDate}>{role.dates}</p>
-                      <div>
-                        <p className="text-sm font-medium leading-6 text-fg">{role.title}</p>
-                        <DetailList items={role.bullets} />
-                      </div>
-                    </li>
-                  ))}
+                <ol className="mt-3">
+                  {job.roles.map((role, i) => {
+                    const hasNext = i < job.roles.length - 1;
+                    return (
+                      <li key={role.title} className={`relative ${entryGrid} ${hasNext ? "pb-6" : ""}`}>
+                        {/* A promotion reads as one branch: a rail from this role's marker down to the next. */}
+                        {hasNext ? (
+                          <span
+                            className="absolute -bottom-3 left-1 top-3 hidden w-px -translate-x-1/2 bg-accent-1/30 sm:block"
+                            aria-hidden
+                          />
+                        ) : null}
+                        <EntryDate dates={role.dates} state={role.dates.endsWith("Present") ? "current" : "past"} />
+                        <div>
+                          <p className="text-sm font-medium leading-6 text-fg">{role.title}</p>
+                          <DetailList items={role.bullets} />
+                        </div>
+                      </li>
+                    );
+                  })}
                 </ol>
               </article>
             ))}
@@ -124,7 +154,7 @@ export default function HomePage() {
 
         <section>
           <H2>Work I&apos;m proud of</H2>
-          <AccentList items={workHighlights} />
+          <AccentList accent={4} items={workHighlights} />
         </section>
 
         <SectionDivider />

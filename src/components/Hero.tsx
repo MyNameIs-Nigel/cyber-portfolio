@@ -16,9 +16,9 @@ export function Hero() {
     >
       <div className="flex h-10 items-center gap-4 border-b border-border bg-band px-4">
         <span className="flex gap-2" aria-hidden>
-          <span className="size-2.5 rounded-full bg-raised" />
-          <span className="size-2.5 rounded-full bg-raised" />
-          <span className="size-2.5 rounded-full bg-raised" />
+          <span className="size-2.5 rounded-full bg-red-500/80" />
+          <span className="size-2.5 rounded-full bg-accent-2/80" />
+          <span className="size-2.5 rounded-full bg-accent-1/80" />
         </span>
         <span className="hidden font-mono text-xs text-muted sm:inline">nigel@rexburg: ~</span>
         <span className="ml-auto font-mono text-xs tabular-nums text-muted">

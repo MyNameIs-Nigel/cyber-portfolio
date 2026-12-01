@@ -72,7 +72,7 @@ export function Terminal({ title, rows, columnHeaders, mobileHiddenColumns, inpu
           <div className="mt-5 flex flex-wrap items-baseline gap-2">
             <span className="text-accent-1">{input.prompt}</span>
             <span className="text-fg">{input.command}</span>
-            <span className="inline-block h-4 w-2 translate-y-0.5 bg-fg/60" aria-hidden />
+            <span className="terminal-cursor inline-block h-4 w-2 translate-y-0.5 bg-accent-1" aria-hidden />
           </div>
         ) : null}
       </div>

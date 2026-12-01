@@ -193,10 +193,10 @@ export const TOPOLOGY_CAPTION =
 
 /** Avoid unmeasured cost and deployment-time claims. */
 export const fleetStats: Stat[] = [
-  { value: fleetCabinets.length, label: "Cabinets in the arcade" },
-  { value: 12, suffix: "s", label: "RPO in the recorded local kill-drill (60s budget)" },
-  { value: FLEET_SERVICE_COUNT, label: "Independently released Go services" },
-  { value: 1, label: "Public SSH port (web uses 80/443)" },
+  { value: fleetCabinets.length, label: "Cabinets in the arcade", accent: 2 },
+  { value: 12, suffix: "s", label: "RPO in the recorded local kill-drill (60s budget)", accent: 4 },
+  { value: FLEET_SERVICE_COUNT, label: "Independently released Go services", accent: 1 },
+  { value: 1, label: "Public SSH port (web uses 80/443)", accent: 2 },
 ];
 
 export function getPipelineStage(number: string): PipelineStage | undefined {

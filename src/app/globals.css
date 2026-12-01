@@ -190,6 +190,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .terminal-cursor,
   .sky-grain,
   .eq-bar,
   .dial-nudge,

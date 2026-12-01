@@ -33,8 +33,8 @@ export function Navbar() {
     <>
       <header className="sticky top-0 z-50 border-b border-border bg-bg/80 backdrop-blur-md">
         <Container className="flex h-14 items-center justify-between">
-          <Link href="/" className="text-base font-medium text-fg">
-            .nigelsmith
+          <Link href="/" className="text-base font-medium text-fg transition-colors hover:text-accent-1">
+            <span className="text-accent-1">.</span>nigelsmith
           </Link>
 
           <nav className="hidden items-center gap-6 sm:flex" aria-label="Main">
