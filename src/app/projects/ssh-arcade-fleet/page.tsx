@@ -34,17 +34,16 @@ const DESCRIPTION =
   "How a five-repo Go fleet ships through GitHub Actions onto a single EC2 instance, with SQLite replicated to S3 so the host is disposable.";
 
 export const metadata: Metadata = {
-  title: "SSH Arcade — the fleet",
+  title: "SSH Arcade: a Go Fleet on AWS",
   description: DESCRIPTION,
   alternates: { canonical: "/projects/ssh-arcade-fleet" },
   openGraph: {
-    title: "SSH Arcade — the fleet — Nigel Smith's Portfolio",
+    title: "SSH Arcade: a Go Fleet on AWS — Nigel Smith's Portfolio",
     description: DESCRIPTION,
     siteName: "Nigel Smith's Portfolio",
     locale: "en_US",
     type: "website",
     url: "https://nigel-smith.dev/projects/ssh-arcade-fleet",
-    images: [{ url: "/opengraph.png", width: 1200, height: 630 }],
   },
   twitter: { card: "summary_large_image" },
 };

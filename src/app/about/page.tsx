@@ -1,23 +1,16 @@
 import { ConstellationSky } from "@/features/constellations/ConstellationSky";
 
 export const metadata = {
-  title: "About",
-  description: "Nigel Smith's photography, music, side projects, and other interests.",
+  title: "Photography, Music, Coding & Cars",
+  description: "Nigel Smith off the clock: photography, music, side projects, and cars, drawn as four constellations in a night sky you can explore.",
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "About — Nigel Smith's Portfolio",
-    description: "Nigel Smith's photography, music, side projects, and other interests.",
+    title: "Photography, Music, Coding & Cars — Nigel Smith's Portfolio",
+    description: "Nigel Smith off the clock: photography, music, side projects, and cars, drawn as four constellations in a night sky you can explore.",
     siteName: "Nigel Smith's Portfolio",
     locale: "en_US",
     type: "website",
     url: "https://nigel-smith.dev/about",
-    images: [
-      {
-        url: "/opengraph.png",
-        width: 1200,
-        height: 630,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",

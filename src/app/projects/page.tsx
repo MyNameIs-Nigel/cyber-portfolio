@@ -9,23 +9,16 @@ import { projects } from "@/data/projects";
 
 
 export const metadata = {
-  title: "Projects",
+  title: "CI/CD, AWS & Automation Projects",
   description: "The CI/CD pipeline and AWS infrastructure behind a Go game fleet, self-hosted automation and AI workflows, and websites built by Nigel Smith.",
   alternates: { canonical: "/projects" },
   openGraph: {
-    title: "Projects — Nigel Smith's Portfolio",
+    title: "CI/CD, AWS & Automation Projects — Nigel Smith's Portfolio",
     description: "The CI/CD pipeline and AWS infrastructure behind a Go game fleet, self-hosted automation and AI workflows, and websites built by Nigel Smith.",
     siteName: "Nigel Smith's Portfolio",
     locale: "en_US",
     type: "website",
     url: "https://nigel-smith.dev/projects",
-    images: [
-      {
-        url: "/opengraph.png",
-        width: 1200,
-        height: 630,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
