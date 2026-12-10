@@ -16,14 +16,14 @@ describe("machine-readable career profile", () => {
       "Technical Support Representative (Mar 2026 – Nov 2026)",
       "30,000-subscriber ISP", "200+ support calls a month", "14%",
       "Cisco Certified Network Associate (CCNA) — Cisco — Studying; no exam date set",
-      "TCM Practical SOC Analyst Associate (PSAA) — TCM Security — Studying; no exam date set",
+      "TCM Practical SOC Analyst Associate (PSAA) — TCM Security — Earned Dec 2026",
       "Published GitHub Releases", "GitHub OIDC and AWS SSM",
       "Automation & AI Workflows", "MCP server", "n8n",
     ]) expect(body).toContain(fact);
     for (const stale of ["Network+", "$700", "11 web apps", "self-hosted runner", "resume.pdf", "four repos", "Seeking DevOps"]) {
       expect(body).not.toContain(stale);
     }
-    expect(earnedCertifications).toHaveLength(4);
+    expect(earnedCertifications).toHaveLength(5);
     expect(earnedCertifications.some((cert) => cert.name.includes("CCNA"))).toBe(false);
   });
 

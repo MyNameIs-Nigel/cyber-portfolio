@@ -47,7 +47,20 @@ export function CertificationsSection() {
                     aria-hidden
                   />
                   <span className="min-w-0">
-                    <span className="block text-sm font-medium leading-6 text-fg">{cert.name}</span>
+                    {cert.credentialUrl ? (
+                      <a
+                        href={cert.credentialUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex items-center gap-1 text-sm font-medium leading-6 text-fg transition-colors hover:text-accent-4"
+                      >
+                        {cert.name}
+                        <IconArrowUpRight className="size-3.5 shrink-0 text-muted transition-colors group-hover:text-accent-4" />
+                        <span className="sr-only">(verify credential)</span>
+                      </a>
+                    ) : (
+                      <span className="block text-sm font-medium leading-6 text-fg">{cert.name}</span>
+                    )}
                     <span className="block font-mono text-xs leading-5 text-muted">
                       {cert.issuer}
                       {cert.date ? ` · ${cert.date}` : ""}
