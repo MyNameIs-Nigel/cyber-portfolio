@@ -193,6 +193,8 @@ export interface Certification {
   /** Earned month and year, e.g. "Jul 2026"; undated study plans omit it. */
   date?: string;
   status: "earned" | "in-progress";
+  /** Public verification page for the badge (Credly, Accredible, …). */
+  credentialUrl?: string;
 }
 
 export interface SkillCategory {

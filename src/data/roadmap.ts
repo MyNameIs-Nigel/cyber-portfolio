@@ -13,7 +13,7 @@ export const roadmapSections: RoadmapSection[] = [
     label: "NEXT",
     accent: 2,
     title: profile.certificationStudy[0].name,
-    description: "Building on the SOC coursework with a hands-on analyst certification.",
+    description: "Building on the networking coursework with a vendor networking certification.",
     number: 2,
   },
   {

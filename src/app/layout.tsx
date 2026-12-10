@@ -62,6 +62,7 @@ const personSchema = {
     "@type": "EducationalOccupationalCredential",
     credentialCategory: "certificate",
     name: cert.name,
+    ...(cert.credentialUrl ? { url: cert.credentialUrl } : {}),
     recognizedBy: { "@type": "Organization", name: cert.issuer },
   })),
 };

@@ -39,7 +39,6 @@ export const profile = {
   },
   /** Undated study plans. They are listed as "Studying" and never counted as earned. */
   certificationStudy: [
-    { name: "TCM Practical SOC Analyst Associate (PSAA)", issuer: "TCM Security" },
     { name: "Cisco Certified Network Associate (CCNA)", issuer: "Cisco" },
     { name: "AWS Certified Solutions Architect – Associate", issuer: "Amazon Web Services" },
   ] satisfies CertificationStudy[],
